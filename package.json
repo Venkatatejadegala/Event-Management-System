@@ -1,0 +1,51 @@
+{
+  "name": "college-event-management-system",
+  "version": "2.0.0",
+  "description": "A comprehensive event registration and management system for colleges built with Node.js, Express, MySQL, and EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app-mock.js",
+    "mock": "node app-mock.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "college",
+    "events",
+    "management",
+    "registration",
+    "nodejs",
+    "express",
+    "mysql",
+    "ejs",
+    "tailwindcss"
+  ],
+  "author": "Venkata Teja Degala",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Venkatatejadegala/Capstone-Project.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Venkatatejadegala/Capstone-Project/issues"
+  },
+  "homepage": "https://github.com/Venkatatejadegala/Capstone-Project#readme",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "mysql2": "^3.6.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/typography": "^0.5.10",
+    "tailwindcss": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}

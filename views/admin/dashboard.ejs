@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Admin Dashboard - College Event Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-in-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'bounce-gentle': 'bounceGentle 2s infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            bounceGentle: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-5px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+  <!-- Background Animation -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-bounce-gentle"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-bounce-gentle" style="animation-delay: 2s;"></div>
+    <div class="absolute top-40 left-40 w-80 h-80 bg-indigo-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-bounce-gentle" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="relative z-10 bg-white/10 backdrop-blur-lg border-b border-white/20 sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-4">
+          <div class="flex items-center justify-center w-10 h-10 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl">
+            <i class="fas fa-crown text-white text-lg"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-white">Admin Dashboard</h1>
+            <p class="text-white/70 text-sm">College Events Management</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <a href="/dashboard" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:from-blue-600 hover:to-indigo-700 transition-all duration-200 transform hover:scale-105 shadow-lg">
+            <i class="fas fa-user mr-2"></i>Student View
+          </a>
+          <form action="/logout" method="POST" class="inline">
+            <button type="submit" class="bg-gradient-to-r from-red-500 to-pink-600 text-white px-4 py-2 rounded-lg font-semibold hover:from-red-600 hover:to-pink-700 transition-all duration-200 transform hover:scale-105 shadow-lg">
+              <i class="fas fa-sign-out-alt mr-2"></i>Logout
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-6 text-center animate-fade-in">
+        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl mx-auto mb-4">
+          <i class="fas fa-users text-white text-lg"></i>
+        </div>
+        <h3 class="text-3xl font-bold text-white mb-2"><%= userStats.total_users %></h3>
+        <p class="text-white/70">Total Users</p>
+      </div>
+      
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-6 text-center animate-fade-in">
+        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl mx-auto mb-4">
+          <i class="fas fa-graduation-cap text-white text-lg"></i>
+        </div>
+        <h3 class="text-3xl font-bold text-white mb-2"><%= userStats.total_students %></h3>
+        <p class="text-white/70">Students</p>
+      </div>
+      
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-6 text-center animate-fade-in">
+        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl mx-auto mb-4">
+          <i class="fas fa-calendar text-white text-lg"></i>
+        </div>
+        <h3 class="text-3xl font-bold text-white mb-2"><%= eventStats.total_events %></h3>
+        <p class="text-white/70">Total Events</p>
+      </div>
+      
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-6 text-center animate-fade-in">
+        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl mx-auto mb-4">
+          <i class="fas fa-calendar-check text-white text-lg"></i>
+        </div>
+        <h3 class="text-3xl font-bold text-white mb-2"><%= eventStats.active_events %></h3>
+        <p class="text-white/70">Active Events</p>
+      </div>
+      
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-6 text-center animate-fade-in">
+        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl mx-auto mb-4">
+          <i class="fas fa-clipboard-list text-white text-lg"></i>
+        </div>
+        <h3 class="text-3xl font-bold text-white mb-2"><%= registrationStats.total_registrations %></h3>
+        <p class="text-white/70">Registrations</p>
+      </div>
+    </div>
+    
+    <!-- Admin Navigation -->
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-8 mb-8 animate-slide-up">
+      <div class="flex items-center space-x-3 mb-6">
+        <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl">
+          <i class="fas fa-cog text-white text-lg"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-white">Quick Actions</h2>
+          <p class="text-white/70">Manage your college events system</p>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/admin/events" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-transparent transform hover:scale-105 transition-all duration-200 shadow-lg text-center">
+          <i class="fas fa-calendar-alt text-2xl mb-3 block"></i>
+          <span>Manage Events</span>
+        </a>
+        
+        <a href="/admin/events/create" class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 rounded-xl font-semibold hover:from-emerald-700 hover:to-teal-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-transparent transform hover:scale-105 transition-all duration-200 shadow-lg text-center">
+          <i class="fas fa-plus-circle text-2xl mb-3 block"></i>
+          <span>Create Event</span>
+        </a>
+        
+        <a href="/admin/students" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-transparent transform hover:scale-105 transition-all duration-200 shadow-lg text-center">
+          <i class="fas fa-user-graduate text-2xl mb-3 block"></i>
+          <span>Manage Students</span>
+        </a>
+        
+        <a href="/dashboard" class="bg-gradient-to-r from-orange-600 to-red-600 text-white p-6 rounded-xl font-semibold hover:from-orange-700 hover:to-red-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-transparent transform hover:scale-105 transition-all duration-200 shadow-lg text-center">
+          <i class="fas fa-eye text-2xl mb-3 block"></i>
+          <span>Student View</span>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Recent Events -->
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-8 animate-fade-in">
+        <div class="flex items-center space-x-3 mb-6">
+          <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl">
+            <i class="fas fa-calendar text-white text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white">Recent Events</h3>
+            <p class="text-white/70">Latest event activities</p>
+          </div>
+        </div>
+        
+        <% if (recentEvents.length === 0) { %>
+          <div class="text-center py-8">
+            <div class="flex items-center justify-center w-16 h-16 bg-white/10 rounded-full mx-auto mb-4">
+              <i class="fas fa-calendar-times text-white/50 text-xl"></i>
+            </div>
+            <p class="text-white/70">No events found.</p>
+          </div>
+        <% } else { %>
+          <div class="space-y-4">
+            <% recentEvents.forEach(event => { %>
+              <div class="bg-white/5 rounded-xl p-4 border border-white/10 hover:bg-white/10 transition-all duration-200">
+                <div class="flex items-start justify-between mb-2">
+                  <h4 class="font-semibold text-white"><%= event.name %></h4>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold <%= event.status === 'active' ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300' %>">
+                    <%= event.status %>
+                  </span>
+                </div>
+                <div class="space-y-1 text-sm text-white/70">
+                  <div class="flex items-center space-x-2">
+                    <i class="fas fa-calendar text-purple-400"></i>
+                    <span><%= new Date(event.event_date).toLocaleDateString() %></span>
+                  </div>
+                  <% if (event.event_time) { %>
+                    <div class="flex items-center space-x-2">
+                      <i class="fas fa-clock text-purple-400"></i>
+                      <span><%= event.event_time %></span>
+                    </div>
+                  <% } %>
+                  <% if (event.location) { %>
+                    <div class="flex items-center space-x-2">
+                      <i class="fas fa-map-marker-alt text-purple-400"></i>
+                      <span><%= event.location %></span>
+                    </div>
+                  <% } %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+      
+      <!-- Recent Registrations -->
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-8 animate-fade-in">
+        <div class="flex items-center space-x-3 mb-6">
+          <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl">
+            <i class="fas fa-clipboard-list text-white text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white">Recent Registrations</h3>
+            <p class="text-white/70">Latest student registrations</p>
+          </div>
+        </div>
+        
+        <% if (recentRegistrations.length === 0) { %>
+          <div class="text-center py-8">
+            <div class="flex items-center justify-center w-16 h-16 bg-white/10 rounded-full mx-auto mb-4">
+              <i class="fas fa-clipboard-list text-white/50 text-xl"></i>
+            </div>
+            <p class="text-white/70">No registrations found.</p>
+          </div>
+        <% } else { %>
+          <div class="space-y-4">
+            <% recentRegistrations.forEach(reg => { %>
+              <div class="bg-white/5 rounded-xl p-4 border border-white/10 hover:bg-white/10 transition-all duration-200">
+                <div class="flex items-start justify-between mb-2">
+                  <h4 class="font-semibold text-white"><%= reg.email %></h4>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300">
+                    <%= reg.status %>
+                  </span>
+                </div>
+                <div class="space-y-1 text-sm text-white/70">
+                  <div class="flex items-center space-x-2">
+                    <i class="fas fa-calendar text-orange-400"></i>
+                    <span><%= reg.event_name %></span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <i class="fas fa-clock text-orange-400"></i>
+                    <span>Registered: <%= new Date(reg.registration_date).toLocaleDateString() %></span>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

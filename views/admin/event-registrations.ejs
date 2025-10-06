@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Event Registrations - Admin</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .admin-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .event-info {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .event-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+    
+    .event-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .event-detail {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .event-detail-label {
+      font-weight: 600;
+      color: #374151;
+      font-size: 0.9rem;
+    }
+    
+    .event-detail-value {
+      color: #6b7280;
+    }
+    
+    .registrations-table {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    th {
+      background: #f9fafb;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    tr:hover {
+      background: #f9fafb;
+    }
+    
+    .student-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .student-name {
+      font-weight: 600;
+      color: #111827;
+    }
+    
+    .student-email {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    
+    .student-details {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    
+    .status-registered {
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .status-cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary {
+      background: #6b7280;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #4b5563;
+    }
+    
+    .no-registrations {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+    }
+    
+    .stats-bar {
+      background: #f3f4f6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #111827;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    
+    @media (max-width: 768px) {
+      .registrations-table {
+        overflow-x: auto;
+      }
+      
+      table {
+        min-width: 600px;
+      }
+      
+      .event-details {
+        grid-template-columns: 1fr;
+      }
+      
+      .stats-bar {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <div class="page-header">
+      <h1>Event Registrations</h1>
+      <a href="/admin/events" class="btn btn-secondary">Back to Events</a>
+    </div>
+    
+    <div class="event-info">
+      <div class="event-title"><%= event.name %></div>
+      <div class="event-details">
+        <div class="event-detail">
+          <div class="event-detail-label">Event Date</div>
+          <div class="event-detail-value"><%= new Date(event.event_date).toLocaleDateString() %></div>
+        </div>
+        <% if (event.event_time) { %>
+        <div class="event-detail">
+          <div class="event-detail-label">Event Time</div>
+          <div class="event-detail-value"><%= event.event_time %></div>
+        </div>
+        <% } %>
+        <% if (event.location) { %>
+        <div class="event-detail">
+          <div class="event-detail-label">Location</div>
+          <div class="event-detail-value"><%= event.location %></div>
+        </div>
+        <% } %>
+        <div class="event-detail">
+          <div class="event-detail-label">Max Participants</div>
+          <div class="event-detail-value"><%= event.max_participants %></div>
+        </div>
+        <div class="event-detail">
+          <div class="event-detail-label">Current Registrations</div>
+          <div class="event-detail-value"><%= registrations.length %></div>
+        </div>
+        <div class="event-detail">
+          <div class="event-detail-label">Status</div>
+          <div class="event-detail-value">
+            <span class="status-<%= event.status %>"><%= event.status %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="registrations-table">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-number"><%= registrations.length %></div>
+          <div class="stat-label">Total Registrations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><%= registrations.filter(r => r.status === 'registered').length %></div>
+          <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><%= registrations.filter(r => r.status === 'cancelled').length %></div>
+          <div class="stat-label">Cancelled</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><%= event.max_participants - registrations.filter(r => r.status === 'registered').length %></div>
+          <div class="stat-label">Available Spots</div>
+        </div>
+      </div>
+      
+      <% if (registrations.length === 0) { %>
+        <div class="no-registrations">
+          <h3>No registrations found</h3>
+          <p>No students have registered for this event yet.</p>
+        </div>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>College & Branch</th>
+              <th>Registration Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% registrations.forEach(reg => { %>
+              <tr>
+                <td>
+                  <div class="student-info">
+                    <div class="student-name">
+                      <%= reg.name || 'Name not provided' %>
+                    </div>
+                    <div class="student-email">
+                      <%= reg.email %>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="student-details">
+                    <%= reg.college || 'Not provided' %><br>
+                    <%= reg.branch || 'Not provided' %>
+                  </div>
+                </td>
+                <td>
+                  <div class="student-details">
+                    <%= new Date(reg.registration_date).toLocaleDateString() %>
+                  </div>
+                </td>
+                <td>
+                  <span class="status-<%= reg.status %>"><%= reg.status %></span>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
